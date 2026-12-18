@@ -1,0 +1,294 @@
+/* Full Width Dark Theme for Miniflux */
+:root {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #252525;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --accent-color: #64b5f6;
+    --border-color: #333;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Full width dark theme base */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    overflow-x: hidden !important;
+}
+
+/* Remove all container constraints */
+.container {
+    max-width: 100% !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.page {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Full width header */
+.header {
+    background: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 1rem 20px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.header .container {
+    max-width: 100% !important;
+    padding: 0 20px !important;
+}
+
+/* ===== FULL WIDTH 3-COLUMN LAYOUT ===== */
+
+#page-content #items,
+.items {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Entry container: card style */
+.entry,
+.items .item {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: all 0.3s ease !important;
+    break-inside: avoid !important;
+    height: fit-content !important;
+}
+
+.entry:hover,
+.items .item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+    transform: translateY(-2px) !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* Entry title */
+.entry-title,
+.items .item-title {
+    font-size: 1.1em !important;
+    font-weight: bold !important;
+    margin-bottom: 8px !important;
+    line-height: 1.3 !important;
+}
+
+.entry-title a,
+.items .item-title a {
+    color: var(--accent-color) !important;
+    text-decoration: none !important;
+}
+
+.entry-title a:hover,
+.items .item-title a:hover {
+    text-decoration: underline !important;
+}
+
+/* Snippet / content preview */
+.entry-content,
+.items .item-content {
+    font-size: 0.9em !important;
+    color: var(--text-secondary) !important;
+    margin-top: 8px !important;
+    line-height: 1.4 !important;
+    flex-grow: 1 !important;
+}
+
+/* Metadata line */
+.entry-meta,
+.items .item-meta {
+    font-size: 0.75em !important;
+    color: var(--text-secondary) !important;
+    margin-top: 12px !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding-top: 8px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+/* ===== FEED ICON: keep it small, inline with the title ===== */
+/* (The old rule ".items .item img { width:100% }" stretched this icon
+   into the blurry banner. Now only the real article image is big.) */
+.items .item img.icon,
+.items .item .item-title img,
+.entry .favicon,
+.items .item .favicon {
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    max-height: 16px !important;
+    margin: 0 8px 0 0 !important;
+    border-radius: 2px !important;
+    vertical-align: middle !important;
+    object-fit: contain !important;
+}
+
+/* ===== ARTICLE THUMBNAIL (added by the custom JS) ===== */
+.items .item .item-thumb {
+    display: block !important;
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+    margin: 0 0 12px 0 !important;
+    background: var(--bg-tertiary) !important;
+}
+
+/* Images inside a full entry page */
+.entry-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 4px !important;
+}
+
+/* ===== SIDEBAR ADJUSTMENTS ===== */
+
+.sidebar {
+    background: var(--bg-secondary) !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+
+body:has(.sidebar) .container {
+    width: calc(100vw - 250px) !important;
+    margin-left: 250px !important;
+}
+
+/* ===== OVERRIDE MINIFLUX WIDTH CONSTRAINTS ===== */
+
+/* Note: images are excluded so article images never overflow their box */
+*:not(img) {
+    max-width: none !important;
+}
+
+[class*="container"],
+[class*="wrapper"],
+[class*="page"] {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+html, body {
+    min-width: 100vw !important;
+    width: 100vw !important;
+}
+
+.floated {
+    float: none !important;
+    width: 100% !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 1200px) {
+    #page-content #items,
+    .items {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 900px) {
+    #page-content #items,
+    .items {
+        padding: 15px !important;
+        gap: 15px !important;
+    }
+
+    body:has(.sidebar) .container {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        position: static !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #page-content #items,
+    .items {
+        grid-template-columns: 1fr !important;
+        padding: 10px !important;
+        gap: 12px !important;
+    }
+
+    .entry,
+    .items .item {
+        padding: 12px !important;
+    }
+
+    .items .item .item-thumb {
+        height: 180px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #page-content #items,
+    .items {
+        padding: 8px !important;
+        gap: 10px !important;
+    }
+
+    .header {
+        padding: 0.75rem 15px !important;
+    }
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* ===== UTILITY CLASSES ===== */
+
+.full-width {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.no-constraints {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+}
